@@ -118,6 +118,8 @@
   * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:erlang_25`
 * [`erlang26`](/erlang/26)
   * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:erlang_26`
+* [`erlang27`](/erlang/27)
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:erlang_27`
 
 ### [Games](/games)
 
@@ -193,6 +195,8 @@
   * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:java_25`
 * [`java26`](/java/26)
   * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:java_26`
+* [`java27`](/java/27)
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:java_27`
 
 ### [MariaDB](/mariadb)
 
@@ -330,8 +334,10 @@
   * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/steamcmd:dotnet`
 * [`SteamCMD Proton`](/steamcmd/proton)
   * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/steamcmd:proton`
-* [`SteamCMD Proton`](/steamcmd/proton_8)
+* [`SteamCMD Proton 8`](/steamcmd/proton_8)
   * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/steamcmd:proton_8`
+* [`SteamCMD Proton 10`](/steamcmd/proton_10)
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/steamcmd:proton_10`
 * [`SteamCMD Sniper latest`](/steamcmd/sniper)
   * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/steamcmd:sniper`
 * [`SteamCMD Ubuntu latest LTS`](/steamcmd/ubuntu)

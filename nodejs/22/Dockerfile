@@ -1,6 +1,6 @@
-FROM        --platform=$TARGETOS/$TARGETARCH node:22-bookworm-slim
+FROM        --platform=$TARGETOS/$TARGETARCH node:22-trixie-slim
 
-LABEL       author="Michael Parker" maintainer="parker@pterodactyl.io"
+LABEL       author="Michael Parker" maintainer="parker@pelican.dev"
 
 # add container user and set stop signal
 RUN         useradd -m -d /home/container container
@@ -27,7 +27,7 @@ RUN         apt update \
                 libnss3 \
                 tini
 
-RUN         npm install --global npm@latest typescript ts-node @types/node
+RUN         npm install --global npm@latest typescript ts-node @types/node tsx
 
 # install pnpm
 RUN         npm install -g corepack
