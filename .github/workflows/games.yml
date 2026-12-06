@@ -57,14 +57,7 @@ jobs:
       fail-fast: false
       matrix:
         game:
-          - altv
-          - arma3
-          - dayz                
-          - mohaa
-          - rust
-          - samp
-          - source
-          - valheim
+          # 依赖 32 位（i386）运行库的镜像在 arm64 上无法构建，仅保留在 pushAMD64 矩阵中
           - thebattleforwesnoth
           - hytale
           - minetest
