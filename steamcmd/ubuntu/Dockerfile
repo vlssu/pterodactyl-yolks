@@ -8,7 +8,7 @@ ENV         DEBIAN_FRONTEND=noninteractive
 RUN         dpkg --add-architecture i386 \
 			&& apt update \
 			&& apt upgrade -y 
-RUN			apt -y install \
+RUN			apt -y -o Acquire::Retries=10 -o Acquire::http::Timeout=60 install \
 				tar \
 				curl \
 				gcc \

@@ -7,6 +7,10 @@ LABEL       author="Michael Parker" maintainer="parker@pelican.dev"
 
 ENV         DEBIAN_FRONTEND=noninteractive
 
+# MongoDB 5.0 官方源签名密钥已过期，apt update 会因 key 失效而失败；
+# mongod 二进制已在基础镜像中，直接移除该源即可
+RUN         rm -f /etc/apt/sources.list.d/mongodb-org*.list
+
 RUN         apt update -y \
             && apt install -y netcat iproute2 \
             && useradd -d /home/container -m container -s /bin/bash

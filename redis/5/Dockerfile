@@ -3,6 +3,11 @@
 # ----------------------------------
 FROM    --platform=$TARGETOS/$TARGETARCH redis:5-bullseye
 
+RUN         sed -i -E -e 's|deb\.debian\.org|archive.debian.org|g' \
+                -e 's|security\.debian\.org|archive.debian.org|g' \
+                -e '/-updates/d' /etc/apt/sources.list \
+            && echo 'Acquire::Check-Valid-Until "false";' > /etc/apt/apt.conf.d/99no-check-valid-until
+
 LABEL   author="Michael Parker" maintainer="parker@pelican.dev"
 
 ENV     DEBIAN_FRONTEND=noninteractive

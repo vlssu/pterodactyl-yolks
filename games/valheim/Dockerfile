@@ -5,6 +5,8 @@ LABEL author="Daniel Barton" maintainer="danny6167@gmail.com"
 ENV   DEBIAN_FRONTEND=noninteractive
 
 ## add container user
+RUN         apt-get update
+
 RUN 		apt-get install -y locales \
 			&& sed -i -e 's/# zh_CN.UTF-8 UTF-8/zh_CN.UTF-8 UTF-8/' /etc/locale.gen \
 			&& sed -i -e 's/# en_US.UTF-8 UTF-8/en_US.UTF-8 UTF-8/' /etc/locale.gen \

@@ -1,5 +1,10 @@
 FROM        --platform=$TARGETOS/$TARGETARCH dart:2.17
 
+RUN         sed -i -E -e 's|deb\.debian\.org|archive.debian.org|g' \
+                -e 's|security\.debian\.org|archive.debian.org|g' \
+                -e '/-updates/d' /etc/apt/sources.list \
+            && echo 'Acquire::Check-Valid-Until "false";' > /etc/apt/apt.conf.d/99no-check-valid-until
+
 LABEL       author="Alden Bansemer" maintainer="alden@knoban.com"
 
 RUN         apt update \

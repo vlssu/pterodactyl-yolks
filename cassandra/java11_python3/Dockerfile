@@ -5,7 +5,7 @@ LABEL       author="Pascal Zarrad" maintainer="p.zarrad@outlook.de"
 LABEL       org.opencontainers.image.source="https://github.com/pelican-eggs/yolks"
 LABEL       org.opencontainers.image.licenses=MIT
 
-RUN         apk add --update --no-cache python3 py3-tz ca-certificates curl fontconfig git openssl sqlite tar tzdata icu-data-full \
+RUN         apk add --update --no-cache python3 py3-tz ca-certificates curl fontconfig git openssl sqlite tar tzdata icu-libs \
 			    && adduser -D -h /home/container container
 
 USER        container
