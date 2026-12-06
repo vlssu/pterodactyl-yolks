@@ -14,6 +14,14 @@ inputs:
   tags:
     description: 最终要发布到阿里云的标签（一行一个），中转标签由此映射
     required: true
+  cache-from:
+    description: 传给 buildx 的 cache-from（原样透传，例如 type=local,src=/tmp/.buildx-cache）
+    required: false
+    default: ""
+  cache-to:
+    description: 传给 buildx 的 cache-to（原样透传）
+    required: false
+    default: ""
 
 runs:
   using: composite
@@ -47,12 +55,31 @@ runs:
         username: ${{ github.actor }}
         password: ${{ github.token }}
 
-    - uses: docker/build-push-action@v7
-      with:
-        context: ${{ inputs.context }}
-        file: ${{ inputs.file }}
-        platforms: ${{ inputs.platforms }}
-        push: true
-        provenance: false
-        sbom: false
-        tags: ${{ steps.refs.outputs.tags }}
+    - name: 构建并推送到中转仓库
+      shell: bash
+      env:
+        CONTEXT: ${{ inputs.context }}
+        FILE: ${{ inputs.file }}
+        PLATFORMS: ${{ inputs.platforms }}
+        CACHE_FROM: ${{ inputs.cache-from }}
+        CACHE_TO: ${{ inputs.cache-to }}
+        REFS: ${{ steps.refs.outputs.tags }}
+      run: |
+        set -uo pipefail
+        args=(--file "$FILE" --platform "$PLATFORMS" --push --provenance=false --sbom=false)
+        while IFS= read -r ref; do
+          [ -n "$ref" ] && args+=(--tag "$ref")
+        done <<< "$REFS"
+        [ -n "$CACHE_FROM" ] && args+=(--cache-from "$CACHE_FROM")
+        [ -n "$CACHE_TO" ] && args+=(--cache-to "$CACHE_TO")
+
+        echo "docker buildx build ${args[*]} $CONTEXT"
+        for attempt in 1 2 3; do
+          if docker buildx build "${args[@]}" "$CONTEXT"; then
+            exit 0
+          fi
+          echo "第 ${attempt} 次构建/推送失败，20s 后重试" >&2
+          sleep 20
+        done
+        echo "构建或推送连续三次失败" >&2
+        exit 1

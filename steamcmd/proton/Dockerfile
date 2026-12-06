@@ -42,7 +42,21 @@ RUN         apt install -y \
                 pipx
 
 # Download Proton GE
-RUN         curl -sLOJ "$(curl -s https://api.github.com/repos/GloriousEggroll/proton-ge-custom/releases/latest | grep browser_download_url | cut -d\" -f4 | grep -v aarch64 | egrep .tar.gz)"
+# GitHub API 在 CI 里偶发限流，取不到下载地址时重试，避免 curl 拿到空地址直接失败
+RUN         set -eux; \
+            url=""; \
+            for i in 1 2 3; do \
+                url=$(curl -fsSL -H 'User-Agent: yolks-build' \
+                          https://api.github.com/repos/GloriousEggroll/proton-ge-custom/releases/latest \
+                      | grep browser_download_url | cut -d'"' -f4 | grep 'x86_64\.tar\.gz$' | head -n1 || true); \
+                if [ -n "$url" ]; then break; fi; \
+                sleep $((i * 10)); \
+            done; \
+            if [ -z "$url" ]; then \
+                url="https://github.com/GloriousEggroll/proton-ge-custom/releases/download/GE-Proton11-17/GE-Proton11-17-x86_64.tar.gz"; \
+            fi; \
+            echo "使用 $url"; \
+            curl -fsSL -O "$url"
 RUN         tar -xzf GE-Proton*.tar.gz -C /usr/local/bin/ --strip-components=1
 RUN         rm GE-Proton*.*
 
