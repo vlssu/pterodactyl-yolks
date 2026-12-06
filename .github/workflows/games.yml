@@ -2,7 +2,7 @@ name: build games
 on:
   workflow_dispatch:
   schedule:
-    - cron: "40 1 * * 1"
+    - cron: "0 0 * * 1"
   push:
     branches:
       - master
@@ -43,17 +43,11 @@ jobs:
         name: Repository to lowercase
         run: |
           echo "repository=${GITHUB_REPOSITORY_OWNER@L}" >> $GITHUB_OUTPUT
-      - uses: docker/login-action@v4
-        with:
-          registry: registry.cn-shanghai.aliyuncs.com
-          username: ${{ secrets.REPOSITORY_OWNER }}
-          password: ${{ secrets.REGISTRY_TOKEN }}
-      - uses: docker/build-push-action@v7
+      - uses: ./.github/actions/publish-image
         with:
           context: ./games/${{ matrix.game }}
           file: ./games/${{ matrix.game }}/Dockerfile
           platforms: linux/amd64
-          push: true
           tags: |
             registry.cn-shanghai.aliyuncs.com/pterodactyl-images/games:${{ matrix.game }}
   pushAll:
@@ -88,16 +82,10 @@ jobs:
         name: Repository to lowercase
         run: |
           echo "repository=${GITHUB_REPOSITORY_OWNER@L}" >> $GITHUB_OUTPUT
-      - uses: docker/login-action@v4
-        with:
-          registry: registry.cn-shanghai.aliyuncs.com
-          username: ${{ secrets.REPOSITORY_OWNER }}
-          password: ${{ secrets.REGISTRY_TOKEN }}
-      - uses: docker/build-push-action@v7
+      - uses: ./.github/actions/publish-image
         with:
           context: ./games/${{ matrix.game }}
           file: ./games/${{ matrix.game }}/Dockerfile
           platforms: linux/amd64,linux/arm64
-          push: true
           tags: |
             registry.cn-shanghai.aliyuncs.com/pterodactyl-images/games:${{ matrix.game }}

@@ -2,7 +2,7 @@ name: build dotnet
 on:
   workflow_dispatch:
   schedule:
-    - cron: "10 1 * * 1"
+    - cron: "0 0 * * 1"
   push:
     branches:
       - master
@@ -38,16 +38,10 @@ jobs:
         name: Repository to lowercase
         run: |
           echo "repository=${GITHUB_REPOSITORY_OWNER@L}" >> $GITHUB_OUTPUT
-      - uses: docker/login-action@v4
-        with:
-          registry: registry.cn-shanghai.aliyuncs.com
-          username: ${{ secrets.REPOSITORY_OWNER }}
-          password: ${{ secrets.REGISTRY_TOKEN }}
-      - uses: docker/build-push-action@v7
+      - uses: ./.github/actions/publish-image
         with:
           context: ./dotnet
           file: ./dotnet/${{ matrix.tag }}/Dockerfile
           platforms: linux/amd64,linux/arm64
-          push: true
           tags: |
             registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:dotnet_${{ matrix.tag }}

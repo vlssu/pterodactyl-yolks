@@ -1,0 +1,58 @@
+name: publish image
+description: 构建镜像并推送到中转仓库（ghcr），再由 upload-images 统一排队搬运到阿里云
+
+inputs:
+  context:
+    description: 构建上下文
+    required: true
+  file:
+    description: Dockerfile 路径
+    required: true
+  platforms:
+    description: 目标平台
+    required: true
+  tags:
+    description: 最终要发布到阿里云的标签（一行一个），中转标签由此映射
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: 映射中转仓库标签
+      id: refs
+      shell: bash
+      env:
+        TAGS: ${{ inputs.tags }}
+      run: |
+        owner_lc="${GITHUB_REPOSITORY_OWNER,,}"
+        refs=$(printf '%s\n' "$TAGS" \
+          | sed -E "s#^[[:space:]]*[^[:space:]]*/pterodactyl-images/#ghcr.io/${owner_lc}/#" \
+          | sed '/^[[:space:]]*$/d')
+        if printf '%s\n' "$refs" | grep -qv '^ghcr\.io/'; then
+          echo "标签映射失败，未全部指向中转仓库：" >&2
+          printf '%s\n' "$refs" >&2
+          exit 1
+        fi
+        {
+          echo 'tags<<GH_TAGS_EOF'
+          echo "$refs"
+          echo 'GH_TAGS_EOF'
+        } >> "$GITHUB_OUTPUT"
+        echo "中转标签："
+        echo "$refs"
+
+    - uses: docker/login-action@v4
+      with:
+        registry: ghcr.io
+        username: ${{ github.actor }}
+        password: ${{ github.token }}
+
+    - uses: docker/build-push-action@v7
+      with:
+        context: ${{ inputs.context }}
+        file: ${{ inputs.file }}
+        platforms: ${{ inputs.platforms }}
+        push: true
+        provenance: false
+        sbom: false
+        tags: ${{ steps.refs.outputs.tags }}
