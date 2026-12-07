@@ -34,7 +34,7 @@ RUN         npm install --global npm@10.x.x typescript ts-node @types/node
 # 且 corepack prepare 依赖远程签名校验易失败，这里固定兼容版本并直接装 pnpm
 RUN         npm install -g corepack@0.30.0
 RUN         corepack enable
-RUN         npm install -g pnpm@9
+RUN         npm install -g pnpm@9 --force
 
 RUN 		apt-get install -y locales \
 			&& sed -i -e 's/# zh_CN.UTF-8 UTF-8/zh_CN.UTF-8 UTF-8/' /etc/locale.gen \
