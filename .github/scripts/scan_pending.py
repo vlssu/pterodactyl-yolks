@@ -10,7 +10,6 @@
 - 通过比较 manifest 摘要判断是否已同步；只输出需要搬运的标签，天然幂等，
   因此任何一次运行被取消或重复运行都不会丢活。
 """
-import hashlib
 import json
 import os
 import subprocess
@@ -37,16 +36,28 @@ def staging_ref(acr_tag):
     return f"ghcr.io/{GHCR_OWNER}/{rest}"
 
 
-def manifest_digest(ref, creds):
+def image_digest(ref, creds, arch="amd64"):
+    """取指定架构的镜像清单摘要。
+
+    不能直接比较 "manifest list/index" 的原始字节：镜像在两个仓库之间搬运后，
+    索引会被重新序列化（mediaType、annotations 不同），字节摘要必然不同，
+    会导致每轮都认为"未同步"而重复搬运。这里比较 amd64 平台清单摘要，
+    它在复制过程中按内容寻址保持不变。
+    """
+    args = ["skopeo", "inspect", "--format", "{{.Digest}}", "--creds", creds]
+    if arch:
+        args += ["--override-arch", arch]
     try:
-        raw = subprocess.run(
-            ["skopeo", "inspect", "--raw", "--creds", creds, f"docker://{ref}"],
-            capture_output=True,
-            check=True,
-        ).stdout
+        out = subprocess.run(args + [f"docker://{ref}"], capture_output=True, text=True, check=True).stdout
     except (subprocess.CalledProcessError, FileNotFoundError):
         return None
-    return hashlib.sha256(raw).hexdigest()
+    digest = out.strip()
+    return digest or None
+
+
+def manifest_digest(ref, creds):
+    # amd64 不存在（例如 box64 只有 arm64）时退回默认架构
+    return image_digest(ref, creds, "amd64") or image_digest(ref, creds, None)
 
 
 def check(acr_tag):

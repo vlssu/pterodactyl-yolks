@@ -50,8 +50,8 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
-      # 同时进行的搬运任务数 = 同时上传数，留出余量压在个人版限制以内
-      max-parallel: 8
+      # 同时进行的搬运任务数 = 同时上传数，阿里云个人版上限为 10
+      max-parallel: 10
       matrix: ${{ fromJSON(needs.scan.outputs.pending) }}
     steps:
       - name: 无需搬运
