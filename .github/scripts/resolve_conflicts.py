@@ -54,6 +54,8 @@ def rewrite_workflow(path):
         out.append(line)
         i += 1
     text = '\n'.join(out)
+    text = re.sub(r'ghcr\.io/(pelican-eggs|parkervcp)/([a-z0-9-]+):',
+                  r'registry.cn-shanghai.aliyuncs.com/pterodactyl-images/\2:', text)
     text = re.sub(r'cron:\s*"[^"]+"', 'cron: "0 0 * * 1"', text)
     with open(path, 'w', encoding='utf-8', newline='\n') as fh:
         fh.write(text)
