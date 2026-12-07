@@ -22,7 +22,11 @@ jobs:
           - altv
           - arma3
           - dayz
+          - dontstarve
+          - hytale
+          - minetest
           - mohaa
+          - mta
           - rust
           - samp
           - source
@@ -39,20 +43,13 @@ jobs:
         name: Repository to lowercase
         run: |
           echo "repository=${GITHUB_REPOSITORY_OWNER@L}" >> $GITHUB_OUTPUT
-      - uses: docker/login-action@v4
-        with:
-          registry: ghcr.io
-          username: ${{ steps.lower-repo.outputs.repository }}
-          password: ${{ secrets.REGISTRY_TOKEN || secrets.GITHUB_TOKEN }}
-      - uses: docker/build-push-action@v7
+      - uses: ./.github/actions/publish-image
         with:
           context: ./games/${{ matrix.game }}
           file: ./games/${{ matrix.game }}/Dockerfile
           platforms: linux/amd64
-          push: true
           tags: |
-            ghcr.io/${{ steps.lower-repo.outputs.repository }}/games:${{ matrix.game }}
-            ${{ github.repository_owner == 'pelican-eggs' && format('ghcr.io/parkervcp/games:{0}', matrix.game) || '' }}
+            registry.cn-shanghai.aliyuncs.com/pterodactyl-images/games:${{ matrix.game }}
   pushAll:
     name: "games_All:${{ matrix.game }}"
     runs-on: ubuntu-latest
@@ -60,9 +57,11 @@ jobs:
       fail-fast: false
       matrix:
         game:
+          # 依赖 32 位（i386）运行库的镜像在 arm64 上无法构建，仅保留在 pushAMD64 矩阵中
+          - thebattleforwesnoth
+          - hytale
           - minetest
           - mta
-          - hytale
     steps:
       - uses: actions/checkout@v7
       - name: Set up QEMU
@@ -76,17 +75,10 @@ jobs:
         name: Repository to lowercase
         run: |
           echo "repository=${GITHUB_REPOSITORY_OWNER@L}" >> $GITHUB_OUTPUT
-      - uses: docker/login-action@v4
-        with:
-          registry: ghcr.io
-          username: ${{ steps.lower-repo.outputs.repository }}
-          password: ${{ secrets.REGISTRY_TOKEN || secrets.GITHUB_TOKEN }}
-      - uses: docker/build-push-action@v7
+      - uses: ./.github/actions/publish-image
         with:
           context: ./games/${{ matrix.game }}
           file: ./games/${{ matrix.game }}/Dockerfile
           platforms: linux/amd64,linux/arm64
-          push: true
           tags: |
-            ghcr.io/${{ steps.lower-repo.outputs.repository }}/games:${{ matrix.game }}
-            ${{ github.repository_owner == 'pelican-eggs' && format('ghcr.io/parkervcp/games:{0}', matrix.game) || '' }}
+            registry.cn-shanghai.aliyuncs.com/pterodactyl-images/games:${{ matrix.game }}

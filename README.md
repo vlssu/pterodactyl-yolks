@@ -1,382 +1,381 @@
 # Yolks
 
-A curated collection of core images that can be used with Pelican's Egg system. Each image is rebuilt
-periodically to ensure dependencies are always up-to-date.
+可与翼龙的 Egg 系统(预设)一起使用的精选核心镜像合集。每个镜像都会定期重建，以确保依赖关系始终是最新的。
 
-Images are hosted on `ghcr.io` and exist under the `games`, `installers`, and `yolks` spaces. The following logic
-is used when determining which space an image will live under:
+镜像托管在 `registry.cn-shanghai.aliyuncs.com` 上，并存在于 `games`、`installers` 和 `yolks` 空间下。 在确定镜像将位于哪个空间下时使用以下逻辑：
 
-* `games` — anything within the `games` folder in the repository. These are images built for running a specific game
-or type of game.
-* `installers` — anything living within the `installers` directory. These images are used by install scripts for different
-Eggs within Pelican, not for actually running a game server. These images are only designed to reduce installation time
-and network usage by pre-installing common installation dependencies such as `curl` and `wget`.
-* `yolks` — these are more generic images that allow different types of games or scripts to run. They're generally just
-a specific version of software and allow different Eggs within Pelican to switch out the underlying implementation. An
-example of this would be something like Java or Python which are used for running bots, Minecraft servers, etc.
+* `oses` — 包含核心包的基础镜像，帮助您入门。
+* `games` — 存储库中 `games` 文件夹中的任何内容。这些是为运行特定游戏或游戏类型而构建的镜像。
+* `installers` — `installers` 目录中的任何内容。这些镜像将被用于预设的安装脚本使用，而不是用于实际运行游戏服务器。这些镜像仅旨在通预安装常见的安装依赖项（例如 `curl` 和 `wget`）来减少安装时间和额外网络开支。
+* `yolks` — 这些是更通用的图像，允许运行不同类型的游戏或脚本。它们通常只是特定版本的软件，并允许翼龙中的不同预设切换使用环境。例如用于运行机器人、Minecraft 服务器等 Java 或 Python 之类的环境。
 
-All of these images are available for `linux/amd64` and `linux/arm64` versions, unless otherwise specified, to use
-these images on an arm system, no modification to them or the tag is needed, they should just work.
+所有这些镜像都可用于 `linux/amd64` 和 `linux/arm64` 版本，除非另有说明，要在 arm64 系统上使用这些镜像，不需要对它们的标签进行修改，它们应该可以正常工作。
 
-## Contributing
+## 贡献
 
-When adding a new version to an existing image, such as `java v42`, you'd add it within a child folder of `java`, so
-`java/42/Dockerfile` for example. Please also update the correct `.github/workflows` file to ensure that this new version
-is tagged correctly.
+当向现有镜像添加新版本时，例如 `java v42`，您需要将其添加到 `java` 的子文件夹中，例如 `java/42/Dockerfile`。还请更新正确的 `.github/workflows` 文件，以确保正确标记此新版本。
 
-## Available Images
+## 可用镜像
 
 ### [Oses](/oses)
 
 * [alpine](/oses/alpine)
-  * `ghcr.io/pelican-eggs/yolks:alpine`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:alpine`
 * [debian](/oses/debian)
-  * `ghcr.io/pelican-eggs/yolks:debian`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:debian`
 * [ubuntu](/oses/ubuntu)
-  * `ghcr.io/pelican-eggs/yolks:ubuntu`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:ubuntu`
 
 ### [Apps](/apps)
 
 * [`uptimekuma`](/apps/uptimekuma)
-  * `ghcr.io/pelican-eggs/yolks:apps_uptimekuma`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:apps_uptimekuma`
 
 ### [Bot](/bot)
 
 * [`bastion`](/bot/bastion)
-  * `ghcr.io/pelican-eggs/yolks:bot_bastion`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:bot_bastion`
 * [`parkertron`](/bot/parkertron)
-  * `ghcr.io/pelican-eggs/yolks:bot_parkertron`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:bot_parkertron`
 * [`redbot`](/bot/red)
-  * `ghcr.io/pelican-eggs/yolks:bot_red`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:bot_red`
 * [`sinusbot`](/bot/sinusbot)
-  * `ghcr.io/pelican-eggs/yolks:bot_sinusbot`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:bot_sinusbot`
 
 ### [Box64](/box64)
 
 * [`Box64`](/box64)
-  * `ghcr.io/pelican-eggs/yolks:box64`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:box64`
 
 ### [Bun](/bun)
 
 * [`Bun Canary`](/bun/canary)
-  * `ghcr.io/pelican-eggs/yolks:bun_canary`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:bun_canary`
 * [`Bun Latest`](/bun/latest)
-  * `ghcr.io/pelican-eggs/yolks:bun_latest`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:bun_latest`
 
 ### [Cassandra](/cassandra)
 
-* [`cassandra_java8_python27`](/cassandra/cassandra_java8_python2)
-  * `ghcr.io/pelican-eggs/yolks:cassandra_java11_python2`
-* [`cassandra_java11_python3`](/cassandra/cassandra_java11_python3)
-  * `ghcr.io/pelican-eggs/yolks:cassandra_java11_python3`
+* [`cassandra_java8_python2`](/cassandra/java8_python2)
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:cassandra_java8_python2`
+* [`cassandra_java11_python3`](/cassandra/java11_python3)
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:cassandra_java11_python3`
 
 ### [Dart](/dart)
 
 * [`dart2.17`](/dart/2.17)
-  * `ghcr.io/pelican-eggs/yolks:dart_2.17`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:dart_2.17`
 * [`dart2.18`](/dart/2.18)
-  * `ghcr.io/pelican-eggs/yolks:dart_2.18`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:dart_2.18`
 * [`dart2.19`](/dart/2.19)
-  * `ghcr.io/pelican-eggs/yolks:dart_2.19`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:dart_2.19`
 * [`dart3.3`](/dart/3.3)
-  * `ghcr.io/pelican-eggs/yolks:dart_3.3`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:dart_3.3`
 * [`dart stable`](/dart/stable)
-  * `ghcr.io/pelican-eggs/yolks:dart_stable`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:dart_stable`
 
 ### [dotNet](/dotnet)
 
 * [`dotnet2.1`](/dotnet/2.1)
-  * `ghcr.io/pelican-eggs/yolks:dotnet_2.1`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:dotnet_2.1`
 * [`dotnet3.1`](/dotnet/3.1)
-  * `ghcr.io/pelican-eggs/yolks:dotnet_3.1`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:dotnet_3.1`
 * [`dotnet5.0`](/dotnet/5)
-  * `ghcr.io/pelican-eggs/yolks:dotnet_5`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:dotnet_5`
 * [`dotnet6.0`](/dotnet/6)
-  * `ghcr.io/pelican-eggs/yolks:dotnet_6`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:dotnet_6`
 * [`dotnet7.0`](/dotnet/7)
-  * `ghcr.io/pelican-eggs/yolks:dotnet_7`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:dotnet_7`
 * [`dotnet8.0`](/dotnet/8)
-  * `ghcr.io/pelican-eggs/yolks:dotnet_8`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:dotnet_8`
 * [`dotnet9.0`](/dotnet/9)
-  * `ghcr.io/pelican-eggs/yolks:dotnet_9`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:dotnet_9`
 * [`dotnet10.0`](/dotnet/10)
-  * `ghcr.io/pelican-eggs/yolks:dotnet_10`  
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:dotnet_10`
 
 ### [Elixir](/elixir)
 
 * [`elixir 1.12`](/elixir/1.12)
-  * `ghcr.io/pelican-eggsp/yolks:elixir_1.12`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:elixir_1.12`
 * [`elixir 1.13`](/elixir/1.13)
-  * `ghcr.io/pelican-eggs/yolks:elixir_1.13`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:elixir_1.13`
 * [`elixir 1.14`](/elixir/1.14)
-  * `ghcr.io/pelican-eggs/yolks:elixir_1.14`
-* [`elixir 1.15`](/elixir/1.12)
-  * `ghcr.io/pelican-eggs/yolks:elixir_1.15`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:elixir_1.14`
+* [`elixir 1.15`](/elixir/1.15)
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:elixir_1.15`
 * [`elixir latest`](/elixir/latest)
-  * `ghcr.io/pelican-eggs/yolks:elixir_latest`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:elixir_latest`
 
 ### [Erlang](/erlang)
 
 * [`erlang22`](/erlang/22)
-  * `ghcr.io/pelican-eggs/yolks:erlang_22`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:erlang_22`
 * [`erlang23`](/erlang/23)
-  * `ghcr.io/pelican-eggs/yolks:erlang_23`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:erlang_23`
 * [`erlang24`](/erlang/24)
-  * `ghcr.io/pelican-eggs/yolks:erlang_24`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:erlang_24`
 * [`erlang25`](/erlang/25)
-  * `ghcr.io/pelican-eggs/yolks:erlang_25`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:erlang_25`
 * [`erlang26`](/erlang/26)
-  * `ghcr.io/pelican-eggs/yolks:erlang_26`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:erlang_26`
 * [`erlang27`](/erlang/27)
-  * `ghcr.io/pelican-eggs/yolks:erlang_27`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:erlang_27`
 
 ### [Games](/games)
 
 * [`altv`](/games/altv)
-  * `ghcr.io/pelican-eggs/games:altv`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/games:altv`
 * [`arma3`](/games/arma3)
-  * `ghcr.io/pelican-eggs/games:arma3`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/games:arma3`
 * [`dayz`](/games/dayz)
-  * `ghcr.io/pelican-eggs/games:dayz`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/games:dayz`
+* [`dontstarve`](/games/dontstarve)
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/games:dontstarve`
 * [`hytale`](/games/hytale)
-  * `ghcr.io/pelican-eggs/games:hytale`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/games:hytale`
 * [`minetest`](/games/minetest)
-  * `ghcr.io/pelican-eggs/games:minetest`  
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/games:minetest`  
 * [`mohaa`](games/mohaa)
-  * `ghcr.io/pelican-eggs/games:mohaa`  
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/games:mohaa`  
 * [`Multi Theft Auto: San Andreas`](games/mta)
-  * `ghcr.io/pelican-eggs/games:mta` 
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/games:mta` 
 * [`Rust (dedicated server)`](games/rust)
-  * `ghcr.io/pelican-eggs/games:rust`      
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/games:rust`      
 * [`samp`](/games/samp)
-  * `ghcr.io/pelican-eggs/games:samp`  
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/games:samp`  
 * [`source`](/games/source)
-  * `ghcr.io/pelican-eggs/games:source`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/games:source`
 * [`thebattleforwesnoth`](/games/thebattleforwesnoth)
-  * `ghcr.io/pelican-eggs/games:thebattleforwesnoth`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/games:thebattleforwesnoth`
 * [`valheim`](/games/valheim)
-  * `ghcr.io/pelican-eggs/games:valheim`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/games:valheim`
 * [`zandronum`](/games/zandronum)
-  * `ghcr.io/pelican-eggs/games:zandronum`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/games:zandronum`
 
 ### [Golang](/go)
 
 * [`go1.14`](/go/1.14)
-  * `ghcr.io/pelican-eggs/yolks:go_1.14`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:go_1.14`
 * [`go1.15`](/go/1.15)
-  * `ghcr.io/pelican-eggs/yolks:go_1.15`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:go_1.15`
 * [`go1.16`](/go/1.16)
-  * `ghcr.io/pelican-eggs/yolks:go_1.16`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:go_1.16`
 * [`go1.17`](/go/1.17)
-  * `ghcr.io/pelican-eggs/yolks:go_1.17`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:go_1.17`
 * [`go1.18`](/go/1.18)
-  * `ghcr.io/pelican-eggs/yolks:go_1.18`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:go_1.18`
 * [`go1.19`](/go/1.19)
-  * `ghcr.io/pelican-eggs/yolks:go_1.19`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:go_1.19`
 * [`go1.20`](/go/1.20)
-  * `ghcr.io/pelican-eggs/yolks:go_1.20`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:go_1.20`
 * [`go1.21`](/go/1.21)
-  * `ghcr.io/pelican-eggs/yolks:go_1.21`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:go_1.21`
 * [`go1.22`](/go/1.22)
-  * `ghcr.io/pelican-eggs/yolks:go_1.22`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:go_1.22`
 * [`go1.23`](/go/1.23)
-  * `ghcr.io/pelican-eggs/yolks:go_1.23`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:go_1.23`
 
 ### [Java](/java)
 
 * [`java8`](/java/8)
-  * `ghcr.io/pelican-eggs/yolks:java_8`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:java_8`
 * [`java11`](/java/11)
-  * `ghcr.io/pelican-eggs/yolks:java_11`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:java_11`
 * [`java16`](/java/16)
-  * `ghcr.io/pelican-eggs/yolks:java_16`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:java_16`
 * [`java17`](/java/17)
-  * `ghcr.io/pelican-eggs/yolks:java_17`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:java_17`
 * [`java19`](/java/19)
-  * `ghcr.io/pelican-eggs/yolks:java_19`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:java_19`
 * [`java21`](/java/21)
-  * `ghcr.io/pelican-eggs/yolks:java_21`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:java_21`
 * [`java22`](/java/22)
-  * `ghcr.io/pelican-eggs/yolks:java_22`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:java_22`
 * [`java25`](/java/25)
-  * `ghcr.io/pelican-eggs/yolks:java_25`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:java_25`
 * [`java26`](/java/26)
-  * `ghcr.io/pelican-eggs/yolks:java_26`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:java_26`
 * [`java27`](/java/27)
-  * `ghcr.io/pelican-eggs/yolks:java_27`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:java_27`
 
 ### [MariaDB](/mariadb)
 
   * [`MariaDB 10.3`](/mariadb/10.3)
-    * `ghcr.io/pelican-eggs/yolks:mariadb_10.3`
+    * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:mariadb_10.3`
   * [`MariaDB 10.4`](/mariadb/10.4)
-    * `ghcr.io/pelican-eggs/yolks:mariadb_10.4`
+    * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:mariadb_10.4`
   * [`MariaDB 10.5`](/mariadb/10.5)
-    * `ghcr.io/pelican-eggs/yolks:mariadb_10.5`
+    * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:mariadb_10.5`
   * [`MariaDB 10.6`](/mariadb/10.6)
-    * `ghcr.io/pelican-eggs/yolks:mariadb_10.6`
+    * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:mariadb_10.6`
   * [`MariaDB 10.7`](/mariadb/10.7)
-    * `ghcr.io/pelican-eggs/yolks:mariadb_10.7`
+    * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:mariadb_10.7`
   * [`MariaDB 11.2`](/mariadb/11.2)
-    * `ghcr.io/pelican-eggs/yolks:mariadb_11.2`
+    * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:mariadb_11.2`
   * [`MariaDB 11.3`](/mariadb/11.3)
-    * `ghcr.io/pelican-eggs/yolks:mariadb_11.3`
+    * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:mariadb_11.3`
   * [`MariaDB 11.4`](/mariadb/11.4)
-    * `ghcr.io/pelican-eggs/yolks:mariadb_11.4`
+    * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:mariadb_11.4`
   * [`MariaDB 11.5`](/mariadb/11.5)
-    * `ghcr.io/pelican-eggs/yolks:mariadb_11.5`
+    * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:mariadb_11.5`
   * [`MariaDB 11.6`](/mariadb/11.6)
-    * `ghcr.io/pelican-eggs/yolks:mariadb_11.6`
+    * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:mariadb_11.6`
 
 ### [MongoDB](/mongodb)
 
   * [`MongoDB 5`](/mongodb/5)
-    * `ghcr.io/pelican-eggs/yolks:mongodb_5`
- * [`MongoDB 6`](/mongodb/6)
-    * `ghcr.io/pelican-eggs/yolks:mongodb_6`    
- * [`MongoDB 7`](/mongodb/7)
-    * `ghcr.io/pelican-eggs/yolks:mongodb_7`
- * [`MongoDB 8`](/mongodb/8)
-    * `ghcr.io/pelican-eggs/yolks:mongodb_8` 
+    * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:mongodb_5`
+  * [`MongoDB 6`](/mongodb/6)
+    * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:mongodb_6`    
+  * [`MongoDB 7`](/mongodb/7)
+    * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:mongodb_7`
+  * [`MongoDB 8`](/mongodb/8)
+    * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:mongodb_8`
 
 ### [Mono](/mono)
 
 * [`mono_latest`](/mono/latest)
-  * `ghcr.io/pelican-eggs/yolks:mono_latest`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:mono_latest`
 
 ### [Nodejs](/nodejs)
 
+* [`node12`](/nodejs/12)
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:nodejs_12`
+* [`node14`](/nodejs/14)
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:nodejs_14`
+* [`node16`](/nodejs/16)
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:nodejs_16`
+* [`node17`](/nodejs/17)
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:nodejs_17`
+* [`node18`](/nodejs/18)
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:nodejs_18`
+* [`node19`](/nodejs/19)
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:nodejs_19`
 * [`node20`](/nodejs/20)
-  * `ghcr.io/pelican-eggs/yolks:nodejs_20`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:nodejs_20`
 * [`node21`](/nodejs/21)
-  * `ghcr.io/pelican-eggs/yolks:nodejs_21`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:nodejs_21`
 * [`node22`](/nodejs/22)
-  * `ghcr.io/pelican-eggs/yolks:nodejs_22`  
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:nodejs_22`
 * [`node23`](/nodejs/23)
-  * `ghcr.io/pelican-eggs/yolks:nodejs_23`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:nodejs_23`
 * [`node24`](/nodejs/24)
-  * `ghcr.io/pelican-eggs/yolks:nodejs_24` 
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:nodejs_24`
 * [`node25`](/nodejs/25)
-  * `ghcr.io/pelican-eggs/yolks:nodejs_25`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:nodejs_25`
 * [`node26`](/nodejs/26)
-  * `ghcr.io/pelican-eggs/yolks:nodejs_26`
-  
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:nodejs_26`
 ### [PostgreSQL](/postgres)
 
   * [`Postgres 9`](/postgres/9)
-    * `ghcr.io/pelican-eggs/yolks:postgres_9`
+    * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:postgres_9`
   * [`Postgres 10`](/postgres/10)
-    * `ghcr.io/pelican-eggs/yolks:postgres_10`
+    * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:postgres_10`
   * [`Postgres 11`](/postgres/11)
-    * `ghcr.io/pelican-eggs/yolks:postgres_11`
+    * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:postgres_11`
   * [`Postgres 12`](/postgres/12)
-    * `ghcr.io/pelican-eggs/yolks:postgres_12`
+    * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:postgres_12`
   * [`Postgres 13`](/postgres/13)
-    * `ghcr.io/pelican-eggs/yolks:postgres_13`
+    * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:postgres_13`
   * [`Postgres 14`](/postgres/14)
-    * `ghcr.io/pelican-eggs/yolks:postgres_14`
+    * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:postgres_14`
   * [`Postgres 16`](/postgres/16)
-    * `ghcr.io/pelican-eggs/yolks:postgres_16`
+    * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:postgres_16`
   * [`Postgres 17`](/postgres/17)
-    * `ghcr.io/pelican-eggs/yolks:postgres_17`
+    * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:postgres_17`
   * [`Postgres 18`](/postgres/18)
-    * `ghcr.io/pelican-eggs/yolks:postgres_18`
+    * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:postgres_18`
 
 ### [Python](/python)
 
+* [`python2.7`](/python/2.7)
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:python_2.7`
 * [`python3.7`](/python/3.7)
-  * `ghcr.io/pelican-eggs/yolks:python_3.7`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:python_3.7`
 * [`python3.8`](/python/3.8)
-  * `ghcr.io/pelican-eggs/yolks:python_3.8`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:python_3.8`
 * [`python3.9`](/python/3.9)
-  * `ghcr.io/pelican-eggs/yolks:python_3.9`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:python_3.9`
 * [`python3.10`](/python/3.10)
-  * `ghcr.io/pelican-eggs/yolks:python_3.10`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:python_3.10`
 * [`python3.11`](/python/3.11)
-  * `ghcr.io/pelican-eggs/yolks:python_3.11`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:python_3.11`
 * [`python3.12`](/python/3.12)
-  * `ghcr.io/pelican-eggs/yolks:python_3.12`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:python_3.12`
 * [`python3.13`](/python/3.13)
-  * `ghcr.io/pelican-eggs/yolks:python_3.13`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:python_3.13`
 * [`python3.14`](/python/3.14)
-  * `ghcr.io/pelican-eggs/yolks:python_3.14`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:python_3.14`
 
 ### [Redis](/redis)
 
   * [`Redis 5`](/redis/5)
-    * `ghcr.io/pelican-eggs/yolks:redis_5`
+    * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:redis_5`
   * [`Redis 6`](/redis/6)
-    * `ghcr.io/pelican-eggs/yolks:redis_6`
+    * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:redis_6`
   * [`Redis 7`](/redis/7)
-    * `ghcr.io/pelican-eggs/yolks:redis_7`
+    * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:redis_7`
   * [`Redis 8`](/redis/8)
-    * `ghcr.io/pelican-eggs/yolks:redis_8`    
+    * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:redis_8`
 
 ### [Rust](/rust)
 
-* ['rust1.56'](/rust/1.56)
-  * `ghcr.io/pelican-eggs/yolks:rust_1.56`
-* ['rust1.60'](/rust/1.60)
-  * `ghcr.io/pelican-eggs/yolks:rust_1.60`
-* ['rust latest'](/rust/latest)
-  * `ghcr.io/pelican-eggs/yolks:rust_latest`
+* [`rust1.56`](/rust/1.56)
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:rust_1.56`
+* [`rust1.60`](/rust/1.60)
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:rust_1.60`
+* [`rust latest`](/rust/latest)
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:rust_latest`
 
 ### [SteamCMD](/steamcmd)
 * [`SteamCMD Debian latest`](/steamcmd/debian)
-  * `ghcr.io/pelican-eggs/steamcmd:debian`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/steamcmd:debian`
 * [`SteamCMD Debian Dotnet`](/steamcmd/dotnet)
-  * `ghcr.io/pelican-eggs/steamcmd:dotnet`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/steamcmd:dotnet`
 * [`SteamCMD Proton`](/steamcmd/proton)
-  * `ghcr.io/pelican-eggs/steamcmd:proton`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/steamcmd:proton`
 * [`SteamCMD Proton 8`](/steamcmd/proton_8)
-  * `ghcr.io/pelican-eggs/steamcmd:proton_8`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/steamcmd:proton_8`
 * [`SteamCMD Proton 10`](/steamcmd/proton_10)
-  * `ghcr.io/pelican-eggs/steamcmd:proton_10`  
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/steamcmd:proton_10`
 * [`SteamCMD Sniper latest`](/steamcmd/sniper)
-  * `ghcr.io/pelican-eggs/steamcmd:sniper`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/steamcmd:sniper`
 * [`SteamCMD Ubuntu latest LTS`](/steamcmd/ubuntu)
-  * `ghcr.io/pelican-eggs/steamcmd:ubuntu`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/steamcmd:ubuntu`
 
 ### [Voice](/voice)
 * [`Mumble`](/voice/mumble)
-  * `ghcr.io/pelican-eggs/yolks:voice_mumble`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:voice_mumble`
 * [`TeaSpeak`](/voice/teaspeak)
-  * `ghcr.io/pelican-eggs/yolks:voice_teaspeak`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:voice_teaspeak`
 
 ### [Wine](/wine)
 
-* [`Wine 7`](/wine/7)
-  * `ghcr.io/pelican-eggs/yolks:wine_7`
-* [`Wine 8`](/wine/8)
-  * `ghcr.io/pelican-eggs/yolks:wine_8`
-* [`Wine 9`](/wine/9)
-  * `ghcr.io/pelican-eggs/yolks:wine_9`
-* [`Wine 10`](/wine/10)
-  * `ghcr.io/pelican-eggs/yolks:wine_10`
-  * [`Wine 10`](/wine/11)
-  * `ghcr.io/pelican-eggs/yolks:wine_11`
-* [`Wine latest`](/wine/latest/)
-  * `ghcr.io/pelican-eggs/yolks:wine_latest`
-* [`Wine devel`](/wine/devel/)
-  * `ghcr.io/pelican-eggs/yolks:wine_devel`
-* [`Wine staging`](/wine/staging/)
-  * `ghcr.io/pelican-eggs/yolks:wine_staging`
+* [`Wine`](/wine)
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:wine_7`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:wine_8`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:wine_9`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:wine_10`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:wine_11`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:wine_latest`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:wine_devel`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:wine_staging`
 
 ### [Installation Images](/installers)
 
 * [`alpine-install`](/installers/alpine)
-  * `ghcr.io/pelican-eggs/installers:alpine`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/installers:alpine`
 * [`debian-install`](/installers/debian)
-  * `ghcr.io/pelican-eggs/installers:debian`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/installers:debian`
 * [`ubuntu-install`](/installers/ubuntu)
-  * `ghcr.io/pelican-eggs/installers:ubuntu`
-* [`java8-install`](/installers/java_8)
-  * `ghcr.io/pelican-eggs/installers:java_8`
-* [`java11-install`](/installers/java_11)
-  * `ghcr.io/pelican-eggs/installers:java_11`
-* [`java17-install`](/installers/java_17)
-  * `ghcr.io/pelican-eggs/installers:java_17`
-* [`java21-install`](/installers/java_21)
-  * `ghcr.io/pelican-eggs/installers:java_21`
-* [`java25-install`](/installers/java_25)
-  * `ghcr.io/pelican-eggs/installers:java_25`
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/installers:ubuntu`
+* [`java_8-install`](/installers/java_8)
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/installers:java_8`
+* [`java_11-install`](/installers/java_11)
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/installers:java_11`
+* [`java_17-install`](/installers/java_17)
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/installers:java_17`
+* [`java_21-install`](/installers/java_21)
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/installers:java_21`
+* [`java_25-install`](/installers/java_25)
+  * `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/installers:java_25`

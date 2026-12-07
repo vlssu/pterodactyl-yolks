@@ -50,6 +50,15 @@ RUN         if [ ! "$(uname -m)" = "x86_64" ]; then \
             fi
 
 ## Configure locale
+RUN         sed -i -e 's/# zh_CN.UTF-8 UTF-8/zh_CN.UTF-8 UTF-8/' /etc/locale.gen \
+            && sed -i -e 's/# en_US.UTF-8 UTF-8/en_US.UTF-8 UTF-8/' /etc/locale.gen \
+            && update-locale lang=en_US.UTF-8 \
+            && dpkg-reconfigure --frontend noninteractive locales
+ENV         LANG=en_US.UTF-8 \
+            LANGUAGE=en_US:zh_CN \
+            LC_ALL=en_US.UTF-8
+
+## Configure locale
 RUN         update-locale lang=en_US.UTF-8 \
             && dpkg-reconfigure --frontend noninteractive locales
 

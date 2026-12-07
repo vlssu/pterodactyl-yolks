@@ -1,7 +1,7 @@
 # ---------------------------------------
 # Generic Wine image based on Wine staging 
 # ---------------------------------------
-FROM            ghcr.io/parkervcp/yolks:debian
+FROM            registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:debian
 
 LABEL           author="Michael Parker" maintainer="parker@pelican.dev"
 LABEL           org.opencontainers.image.licenses=MIT
@@ -39,7 +39,7 @@ RUN             apt install --install-recommends wine-stable-i386=10.0.0.0~trixi
                 apt install --install-recommends cabextract wine-binfmt -y
 
 # Set up Winetricks
-RUN	            wget -q -O /usr/sbin/winetricks https://raw.githubusercontent.com/pelican-eggs/winetricks/master/src/winetricks \
+RUN	            wget -q -O /usr/sbin/winetricks https://raw.githubusercontent.com/Winetricks/winetricks/master/src/winetricks \
                 && chmod +x /usr/sbin/winetricks
 
 ENV             HOME=/home/container

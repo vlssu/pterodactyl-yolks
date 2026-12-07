@@ -11,6 +11,14 @@ RUN   apt install -y gcc g++ libgcc1 libc++-dev gdb libc6 git tar zip unzip libs
       libsdl2-dev libcurl4-openssl-dev libcairo2-dev libvorbis-dev libbz2-dev zlib1g-dev libssl-dev libcrypto++-dev openssl cmake libsdl2-image-dev libsdl2-mixer-dev libsdl-pango-dev
 
 
+RUN 		apt-get install -y locales \
+			&& sed -i -e 's/# zh_CN.UTF-8 UTF-8/zh_CN.UTF-8 UTF-8/' /etc/locale.gen \
+			&& sed -i -e 's/# en_US.UTF-8 UTF-8/en_US.UTF-8 UTF-8/' /etc/locale.gen \
+			&& locale-gen
+
+ENV         LANG=en_US.UTF-8 \
+            LANGUAGE=en_US:zh_CN \
+            LC_ALL=en_US.UTF-8
 ## add container user
 RUN   useradd -m -d /home/container -s /bin/bash container
 USER        container

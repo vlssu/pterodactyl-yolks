@@ -1,4 +1,4 @@
-FROM        --platform=$TARGETOS/$TARGETARCH ghcr.io/parkervcp/yolks:debian
+FROM        --platform=$TARGETOS/$TARGETARCH registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:debian
 
 LABEL       author="Torsten Widmann" maintainer="support@goover.de"
 
@@ -18,6 +18,13 @@ RUN         if [ "$(uname -m)" = "x86_64" ]; then \
             fi
 
 
+RUN 		apt-get install -y locales \
+			&& sed -i -e 's/# zh_CN.UTF-8 UTF-8/zh_CN.UTF-8 UTF-8/' /etc/locale.gen \
+			&& sed -i -e 's/# en_US.UTF-8 UTF-8/en_US.UTF-8 UTF-8/' /etc/locale.gen \
+			&& locale-gen
+ENV         LANG=en_US.UTF-8 \
+            LANGUAGE=en_US:zh_CN \
+            LC_ALL=en_US.UTF-8
 USER        container
 ENV         USER=container HOME=/home/container
 WORKDIR     /home/container

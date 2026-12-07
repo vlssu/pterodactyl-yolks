@@ -42,7 +42,21 @@ RUN         apt install -y \
                 pipx
 
 # Download Proton GE
-RUN         curl -sLOJ "$(curl -s https://api.github.com/repos/GloriousEggroll/proton-ge-custom/releases/latest | grep browser_download_url | cut -d\" -f4 | grep -v aarch64 | egrep .tar.gz)"
+# GitHub API 在 CI 里偶发限流，取不到下载地址时重试，避免 curl 拿到空地址直接失败
+RUN         set -eux; \
+            url=""; \
+            for i in 1 2 3; do \
+                url=$(curl -fsSL -H 'User-Agent: yolks-build' \
+                          https://api.github.com/repos/GloriousEggroll/proton-ge-custom/releases/latest \
+                      | grep browser_download_url | cut -d'"' -f4 | grep 'x86_64\.tar\.gz$' | head -n1 || true); \
+                if [ -n "$url" ]; then break; fi; \
+                sleep $((i * 10)); \
+            done; \
+            if [ -z "$url" ]; then \
+                url="https://github.com/GloriousEggroll/proton-ge-custom/releases/download/GE-Proton11-17/GE-Proton11-17-x86_64.tar.gz"; \
+            fi; \
+            echo "使用 $url"; \
+            curl -fsSL -O "$url"
 RUN         tar -xzf GE-Proton*.tar.gz -C /usr/local/bin/ --strip-components=1
 RUN         rm GE-Proton*.*
 
@@ -64,8 +78,13 @@ RUN         cd /tmp/ \
             && curl -sSL https://github.com/gorcon/rcon-cli/releases/download/v0.10.3/rcon-0.10.3-amd64_linux.tar.gz > rcon.tar.gz \
             && tar xvf rcon.tar.gz \
             && mv rcon-0.10.3-amd64_linux/rcon /usr/local/bin/
-            
+
 # Setup user and working directory
+RUN 		apt-get install -y locales
+RUN 		sed -i -e 's/# zh_CN.UTF-8 UTF-8/zh_CN.UTF-8 UTF-8/' /etc/locale.gen && sed -i -e 's/# en_US.UTF-8 UTF-8/en_US.UTF-8 UTF-8/' /etc/locale.gen && locale-gen
+ENV 		LANG en_US.UTF-8
+ENV 		LANGUAGE en_US:zh_CN
+ENV 		LC_ALL en_US.UTF-8
 RUN         useradd -m -d /home/container -s /bin/bash container
 USER        container
 ENV         USER=container HOME=/home/container
